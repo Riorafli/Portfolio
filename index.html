@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rio Rafli Adinanta - Data Science Student</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e40af',
+                        accent: '#3b82f6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .typing-animation {
+            border-right: 2px solid #2563eb;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: #2563eb; }
+            51%, 100% { border-color: transparent; }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .skill-bar {
+            width: 0%;
+            transition: width 2s ease-in-out;
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .dark {
+            background: #0f172a;
+            color: #f1f5f9;
+        }
+        
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 3px solid white;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: -1px;
+            top: 12px;
+            bottom: -12px;
+            width: 2px;
+            background: #e5e7eb;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 transition-colors duration-300" id="body">
+    <!-- Dark Mode Toggle -->
+    <button id="darkModeToggle" class="fixed top-4 right-4 z-50 p-3 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
+        <i class="fas fa-moon dark:hidden"></i>
+        <i class="fas fa-sun hidden dark:block"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-40 shadow-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-xl font-bold text-primary">Rio Rafli Adinanta</h1>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="nav-link text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">About</a>
+                    <a href="#education" class="nav-link text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">Education</a>
+                    <a href="#skills" class="nav-link text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">Skills</a>
+                    <a href="#projects" class="nav-link text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">Projects</a>
+                    <a href="#contact" class="nav-link text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">Contact</a>
+                </div>
+                <button id="mobileMenuToggle" class="md:hidden">
+                    <i class="fas fa-bars text-gray-600 dark:text-gray-300"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-white dark:bg-gray-900 z-30 transform translate-x-full transition-transform duration-300 md:hidden">
+        <div class="flex flex-col items-center justify-center h-full space-y-8">
+            <a href="#home" class="mobile-nav-link text-2xl text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">Home</a>
+            <a href="#about" class="mobile-nav-link text-2xl text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">About</a>
+            <a href="#education" class="mobile-nav-link text-2xl text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">Education</a>
+            <a href="#skills" class="mobile-nav-link text-2xl text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">Skills</a>
+            <a href="#projects" class="mobile-nav-link text-2xl text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">Projects</a>
+            <a href="#contact" class="mobile-nav-link text-2xl text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center gradient-bg relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="floating">
+                <img src="/placeholder.svg?height=200&width=200" 
+                     alt="Rio Rafli Adinanta" 
+                     class="w-48 h-48 rounded-full mx-auto mb-8 border-4 border-white shadow-2xl object-cover">
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 fade-in">
+                Rio Rafli Adinanta
+            </h1>
+            <div class="text-2xl md:text-3xl text-white/90 mb-8 fade-in">
+                <span id="typingText" class="typing-animation"></span>
+            </div>
+            <div class="flex justify-center space-x-6 mb-8 fade-in">
+                <a href="#" class="text-white hover:text-blue-200 transition-colors text-2xl">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="text-white hover:text-blue-200 transition-colors text-2xl">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="text-white hover:text-blue-200 transition-colors text-2xl">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="mailto:rio.adinanta@example.com" class="text-white hover:text-blue-200 transition-colors text-2xl">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            <div class="space-x-4 fade-in">
+                <a href="#contact" class="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors inline-block">
+                    Get In Touch
+                </a>
+                <button id="downloadCV" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition-colors">
+                    Download CV
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white text-2xl">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 text-gray-800 dark:text-white fade-in">About Me</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold mb-6 text-gray-800 dark:text-white">Passionate Data Science Student</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                        I'm a dedicated Data Science student at Binus University Kemanggisan, passionate about transforming raw data into meaningful insights. 
+                        With a strong foundation in statistical analysis, machine learning, and data visualization, I'm constantly exploring new ways to solve 
+                        complex problems through data-driven approaches.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                        My journey in data science has equipped me with skills in Python, R. 
+                        I enjoy working on projects that have real-world impact and am always eager to learn new technologies and methodologies.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                            <div class="text-2xl font-bold text-primary" id="projectsCount">0</div>
+                            <div class="text-gray-600 dark:text-gray-300">Projects</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                            <div class="text-2xl font-bold text-primary" id="skillsCount">0</div>
+                            <div class="text-gray-600 dark:text-gray-300">Skills</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-800 dark:to-gray-700 p-8 rounded-2xl">
+                        <h4 class="text-xl font-semibold mb-4 text-gray-800 dark:text-white">Quick Facts</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-gray-600 dark:text-gray-300">
+                                <i class="fas fa-graduation-cap text-primary mr-3"></i>
+                                Data Science Student at Binus Kemanggisan
+                            </li>
+                            <li class="flex items-center text-gray-600 dark:text-gray-300">
+                                <i class="fas fa-map-marker-alt text-primary mr-3"></i>
+                                Jakarta, Indonesia
+                            </li>
+                            <li class="flex items-center text-gray-600 dark:text-gray-300">
+                                <i class="fas fa-code text-primary mr-3"></i>
+                                Python, R
+                            </li>
+                            <li class="flex items-center text-gray-600 dark:text-gray-300">
+                                <i class="fas fa-chart-line text-primary mr-3"></i>
+                                Machine Learning & Analytics
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 text-gray-800 dark:text-white fade-in">Education</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="relative">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-item relative pl-8 pb-12 fade-in">
+                        <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-lg">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <h3 class="text-xl font-semibold text-gray-800 dark:text-white">Undergraduate Data Science</h3>
+                                <span class="text-primary font-medium">2023 - 2027</span>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-300 mb-2">Binus University Kemanggisan</p>
+                            <p class="text-gray-500 dark:text-gray-400 mb-4">Jakarta, Indonesia</p>
+                            <div class="space-y-2">
+                                <p class="text-gray-600 dark:text-gray-300">• Relevant Coursework: Statistics, Machine Learning, Data Mining, Database Systems</p>
+                                <p class="text-gray-600 dark:text-gray-300">• Programming Languages: Python, R</p>
+                                <p class="text-gray-600 dark:text-gray-300">• Tools & Technologies: Jupyter, RStudio, Tableau, Power BI</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 text-gray-800 dark:text-white fade-in">Technical Skills</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Programming Languages -->
+                <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg fade-in">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800 dark:text-white flex items-center">
+                        <i class="fas fa-code text-primary mr-3"></i>
+                        Programming
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600 dark:text-gray-300">Python</span>
+                                <span class="text-gray-600 dark:text-gray-300">90%</span>
+                            </div>
+                            <div class="bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-primary h-2 rounded-full" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600 dark:text-gray-300">R</span>
+                                <span class="text-gray-600 dark:text-gray-300">85%</span>
+                            </div>
+                            <div class="bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-primary h-2 rounded-full" data-width="85"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Science Tools -->
+                <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg fade-in">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800 dark:text-white flex items-center">
+                        <i class="fas fa-chart-bar text-primary mr-3"></i>
+                        Data Science
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600 dark:text-gray-300">Machine Learning</span>
+                                <span class="text-gray-600 dark:text-gray-300">85%</span>
+                            </div>
+                            <div class="bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-primary h-2 rounded-full" data-width="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600 dark:text-gray-300">Data Visualization</span>
+                                <span class="text-gray-600 dark:text-gray-300">90%</span>
+                            </div>
+                            <div class="bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-primary h-2 rounded-full" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600 dark:text-gray-300">Statistical Analysis</span>
+                                <span class="text-gray-600 dark:text-gray-300">88%</span>
+                            </div>
+                            <div class="bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-primary h-2 rounded-full" data-width="88"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools & Technologies -->
+                <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg fade-in">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800 dark:text-white flex items-center">
+                        <i class="fas fa-tools text-primary mr-3"></i>
+                        Tools
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600 dark:text-gray-300">Jupyter Notebook</span>
+                                <span class="text-gray-600 dark:text-gray-300">95%</span>
+                            </div>
+                            <div class="bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-primary h-2 rounded-full" data-width="95"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600 dark:text-gray-300">Tableau</span>
+                                <span class="text-gray-600 dark:text-gray-300">75%</span>
+                            </div>
+                            <div class="bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-primary h-2 rounded-full" data-width="75"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600 dark:text-gray-300">Git</span>
+                                <span class="text-gray-600 dark:text-gray-300">80%</span>
+                            </div>
+                            <div class="bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-primary h-2 rounded-full" data-width="80"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 text-gray-800 dark:text-white fade-in">Featured Projects</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card bg-white dark:bg-gray-900 rounded-lg shadow-lg overflow-hidden fade-in">
+                    <img src="/placeholder.svg?height=200&width=400" 
+                         alt="Obesity Category Prediction with Streamlit" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-white">Obesity Category Prediction with Streamlit</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Interactive dashboard built with Python and Streamlit for predicting obesity categories based on user input and health-related features.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-sm rounded-full">Python</span>
+                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-sm rounded-full">Streamlit</span>
+                            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-sm rounded-full">Pandas</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-primary hover:text-secondary transition-colors">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                            <a href="#" class="text-primary hover:text-secondary transition-colors">
+                                <i class="fas fa-external-link-alt"></i> Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card bg-white dark:bg-gray-900 rounded-lg shadow-lg overflow-hidden fade-in">
+                    <img src="/placeholder.svg?height=200&width=400" 
+                         alt="Disaster Image Classification" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-white">Disaster Image Classification</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Machine learning model to classify disaster-related images into relevant categories using deep learning and computer vision techniques.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-sm rounded-full">Python</span>
+                            <span class="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 text-sm rounded-full">Scikit-learn</span>
+                            <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-sm rounded-full">XGBoost</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-primary hover:text-secondary transition-colors">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                            <a href="#" class="text-primary hover:text-secondary transition-colors">
+                                <i class="fas fa-external-link-alt"></i> Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card bg-white dark:bg-gray-900 rounded-lg shadow-lg overflow-hidden fade-in">
+                    <img src="/placeholder.svg?height=200&width=400" 
+                         alt="COVID-19 Data Analysis" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-white">COVID-19 Data Analysis</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Comprehensive analysis of COVID-19 data trends using R and statistical modeling techniques.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-sm rounded-full">R</span>
+                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-sm rounded-full">ggplot2</span>
+                            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-sm rounded-full">Shiny</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-primary hover:text-secondary transition-colors">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                            <a href="#" class="text-primary hover:text-secondary transition-colors">
+                                <i class="fas fa-external-link-alt"></i> Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 text-gray-800 dark:text-white fade-in">Get In Touch</h2>
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold mb-6 text-gray-800 dark:text-white">Let's Connect</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
+                        I'm always interested in discussing data science opportunities, collaborating on projects, 
+                        or simply connecting with fellow data enthusiasts. Feel free to reach out!
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-4 text-xl"></i>
+                            <span class="text-gray-600 dark:text-gray-300">rio.adinanta@binus.ac.id</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-primary mr-4 text-xl"></i>
+                            <span class="text-gray-600 dark:text-gray-300">+62 822 1117 5395</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-primary mr-4 text-xl"></i>
+                            <span class="text-gray-600 dark:text-gray-300">Jakarta, Indonesia</span>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4 mt-8">
+                        <a href="#" class="bg-primary text-white p-3 rounded-full hover:bg-secondary transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="bg-primary text-white p-3 rounded-full hover:bg-secondary transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="bg-primary text-white p-3 rounded-full hover:bg-secondary transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-gray-700 dark:text-gray-300 font-medium mb-2">Name</label>
+                            <input type="text" id="name" name="name" required 
+                                   class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white transition-colors">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 dark:text-gray-300 font-medium mb-2">Email</label>
+                            <input type="email" id="email" name="email" required 
+                                   class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white transition-colors">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-700 dark:text-gray-300 font-medium mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required 
+                                      class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" 
+                                class="w-full bg-primary text-white py-3 px-6 rounded-lg font-semibold hover:bg-secondary transition-colors focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 dark:bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Rio Rafli Adinanta. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Typing Animation
+        const texts = [
+            "Data Science Student",
+            "Python Developer",
+            "Machine Learning Enthusiast",
+            "Data Analyst"
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typingText');
+
+        function typeText() {
+            const currentText = texts[textIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(typeText, typeSpeed);
+        }
+
+        // Start typing animation
+        typeText();
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                document.getElementById('mobileMenu').classList.add('translate-x-full');
+            });
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('translate-x-full');
+        });
+
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.getElementById('body');
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            body.classList.add('dark');
+        }
+
+        darkModeToggle.addEventListener('click', function() {
+            body.classList.toggle('dark');
+            const theme = body.classList.contains('dark') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animate skill bars when they come into view
+        const skillObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const skillBars = entry.target.querySelectorAll('.skill-bar');
+                    skillBars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        setTimeout(() => {
+                            bar.style.width = width + '%';
+                        }, 200);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('#skills .fade-in').forEach(el => {
+            skillObserver.observe(el);
+        });
+
+        // Animate counters
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current);
+            }, 30);
+        }
+
+        const counterObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(document.getElementById('projectsCount'), 3);
+                    animateCounter(document.getElementById('skillsCount'), 10);
+                }
+            });
+        }, observerOptions);
+
+        counterObserver.observe(document.getElementById('about'));
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const message = formData.get('message');
+            
+            // Simulate form submission
+            const submitButton = this.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            submitButton.textContent = 'Sending...';
+            submitButton.disabled = true;
+            
+            setTimeout(() => {
+                alert('Thank you for your message! I\'ll get back to you soon.');
+                this.reset();
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+            }, 2000);
+        });
+
+        // Download CV functionality
+        document.getElementById('downloadCV').addEventListener('click', function() {
+            // Create a simple text-based CV content
+            const cvContent = `
+RIO RAFLI ADINANTA
+Data Science Student
+
+CONTACT INFORMATION
+Email: rio.adinanta@binus.ac.id
+Phone: +62 822 1117 5395
+Location: Jakarta, Indonesia
+
+EDUCATION
+Bachelor of Data Science (2022 - Present)
+Binus University Kemanggisan, Jakarta, Indonesia
+
+TECHNICAL SKILLS
+Programming: Python (90%), R (85%), SQL (80%)
+Data Science: Machine Learning (85%), Data Visualization (90%), Statistical Analysis (88%)
+Tools: Jupyter Notebook (95%), Tableau (75%), Git (80%)
+
+PROJECTS
+1. Sales Analytics Dashboard - Interactive dashboard built with Python and Streamlit
+2. Customer Churn Prediction - Machine learning model using various algorithms
+3. COVID-19 Data Analysis - Comprehensive analysis using R and statistical modeling
+
+Generated from Rio's CV Website
+            `;
+            
+            const blob = new Blob([cvContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Rio_Rafli_Adinanta_CV.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        });
+
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('text-primary');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
